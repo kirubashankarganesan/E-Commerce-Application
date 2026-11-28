@@ -1,0 +1,154 @@
+
+/* =========================================
+   GOOGLE FONT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   ROOT SETTINGS
+========================================= */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color: #172033;
+  background: #ffffff;
+
+  font-weight: 400;
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #ffffff;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ROOT CONTAINER
+========================================= */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   COMMON ELEMENTS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style-position: inside;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+/* =========================================
+   RESPONSIVE GLOBAL SETTINGS
+========================================= */
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+  html {
+    scroll-padding-top: 60px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+/* Small mobile devices */
+
+@media (max-width: 380px) {
+  body {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

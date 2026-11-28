@@ -1,0 +1,395 @@
+
+/* =========================================
+   ADD PRODUCT PAGE
+   Responsive Desktop, Laptop, Tablet, Mobile
+========================================= */
+
+/* MAIN PAGE */
+
+.add-product-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  background: #f8fafc;
+}
+
+/* HEADER */
+
+.add-product-header {
+  margin-bottom: 25px;
+}
+
+.add-product-header h2 {
+  color: #1e293b;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.add-product-header p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* FORM CONTAINER */
+
+.add-product-form {
+  width: 100%;
+  max-width: 900px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+/* FORM GRID */
+
+.add-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* FORM GROUP */
+
+.form-group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input,
+.form-group select {
+  min-height: 44px;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* FULL WIDTH FIELD */
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* IMAGE PREVIEW */
+
+.product-image-preview {
+  display: block;
+  width: 160px;
+  height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 5px;
+  background: #ffffff;
+}
+
+/* SUBMIT BUTTON */
+
+.add-product-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 25px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-product-btn:hover {
+  background: #1d4ed8;
+}
+
+.add-product-btn:active {
+  transform: scale(0.98);
+}
+
+.add-product-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.product-success,
+.product-error {
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.product-success {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+}
+
+.product-error {
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
+/* =========================================
+   LARGE DESKTOP
+   1200px AND ABOVE
+========================================= */
+
+@media (min-width: 1200px) {
+  .add-product-page {
+    padding: 35px 40px;
+  }
+
+  .add-product-form {
+    max-width: 1000px;
+    padding: 35px;
+  }
+
+  .add-product-grid {
+    gap: 25px;
+  }
+}
+
+/* =========================================
+   LAPTOP
+   769px - 1199px
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .add-product-page {
+    padding: 28px;
+  }
+
+  .add-product-form {
+    max-width: 100%;
+    padding: 26px;
+  }
+
+  .add-product-grid {
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   TABLET
+   577px - 768px
+========================================= */
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .add-product-page {
+    padding: 24px 20px;
+  }
+
+  .add-product-header h2 {
+    font-size: 25px;
+  }
+
+  .add-product-form {
+    max-width: 100%;
+    padding: 24px;
+  }
+
+  .add-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 14px;
+  }
+
+  .add-product-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   MOBILE
+   320px - 576px
+========================================= */
+
+@media (max-width: 576px) {
+  .add-product-page {
+    padding: 20px 14px;
+  }
+
+  .add-product-header {
+    margin-bottom: 20px;
+  }
+
+  .add-product-header h2 {
+    font-size: 23px;
+  }
+
+  .add-product-header p {
+    font-size: 13px;
+  }
+
+  .add-product-form {
+    max-width: 100%;
+    padding: 19px 15px;
+    border-radius: 10px;
+  }
+
+  .add-product-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .form-group {
+    gap: 7px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .form-group input,
+  .form-group select {
+    min-height: 44px;
+  }
+
+  .form-group textarea {
+    min-height: 110px;
+  }
+
+  .product-image-preview {
+    width: 140px;
+    height: 140px;
+  }
+
+  .add-product-btn {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .product-success,
+  .product-error {
+    padding: 11px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+   320px - 380px
+========================================= */
+
+@media (max-width: 380px) {
+  .add-product-page {
+    padding: 16px 10px;
+  }
+
+  .add-product-header h2 {
+    font-size: 21px;
+  }
+
+  .add-product-form {
+    padding: 16px 12px;
+  }
+
+  .add-product-grid {
+    gap: 15px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 13px;
+  }
+
+  .product-image-preview {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICE SUPPORT
+========================================= */
+
+@media (hover: none) {
+  .add-product-btn:hover {
+    background: #2563eb;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .add-product-btn,
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    transition: none;
+  }
+}
