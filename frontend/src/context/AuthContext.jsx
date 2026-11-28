@@ -1,25 +1,22 @@
-
-import { createContext, useContext, useEffect, useState } from 'react';
-import axios from 'axios';
+import { createContext, useContext, useEffect, useState } from "react";
+import axios from "axios";
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(
-    () => localStorage.getItem('token')
-  );
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
+    const storedUser = localStorage.getItem("user");
 
     if (token && storedUser) {
       try {
         setUser(JSON.parse(storedUser));
       } catch {
-        localStorage.removeItem('user');
-        localStorage.removeItem('token');
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
         setToken(null);
       }
     }
@@ -29,14 +26,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const response = await axios.post(
-      'http://localhost:5000/api/auth/login',
-      { email, password }
+      "https://e-commerce-application-ee05.onrender.com/api/auth/login",
+      { email, password },
     );
 
     const { token: newToken, user: userData } = response.data;
 
-    localStorage.setItem('token', newToken);
-    localStorage.setItem('user', JSON.stringify(userData));
+    localStorage.setItem("token", newToken);
+    localStorage.setItem("user", JSON.stringify(userData));
 
     setToken(newToken);
     setUser(userData);
@@ -46,16 +43,16 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, email, password) => {
     const response = await axios.post(
-      'http://localhost:5000/api/auth/register',
-      { name, email, password }
+      "https://e-commerce-application-ee05.onrender.com/api/auth/register",
+      { name, email, password },
     );
 
     return response.data;
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
     setToken(null);
     setUser(null);

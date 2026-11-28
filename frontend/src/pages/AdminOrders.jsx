@@ -1,42 +1,41 @@
+import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import "./AdminOrders.css";
 
-import { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import './AdminOrders.css';
-
-const API_URL = 'http://localhost:5000';
+const API_URL = "https://e-commerce-application-ee05.onrender.com";
 
 function AdminOrders() {
   const { token } = useAuth();
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [updatingOrder, setUpdatingOrder] = useState(null);
   const [selectedOrder, setSelectedOrder] = useState(null);
 
   const orderStatuses = [
-    'Pending',
-    'Processing',
-    'Shipped',
-    'Delivered',
-    'Cancelled'
+    "Pending",
+    "Processing",
+    "Shipped",
+    "Delivered",
+    "Cancelled",
   ];
 
   const fetchOrders = async () => {
     try {
-      setError('');
+      setError("");
 
       const response = await fetch(`${API_URL}/api/admin/orders`, {
         headers: {
-          Authorization: `Bearer ${token}`
-        }
+          Authorization: `Bearer ${token}`,
+        },
       });
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Failed to fetch orders.');
+        throw new Error(data.message || "Failed to fetch orders.");
       }
 
       setOrders(data.orders || []);
@@ -52,52 +51,49 @@ function AdminOrders() {
       fetchOrders();
     } else {
       setLoading(false);
-      setError('Admin authentication token not found.');
+      setError("Admin authentication token not found.");
     }
   }, [token]);
 
   const handleStatusChange = async (orderId, newStatus) => {
     try {
       setUpdatingOrder(orderId);
-      setMessage('');
-      setError('');
+      setMessage("");
+      setError("");
 
       const response = await fetch(
         `${API_URL}/api/admin/orders/${orderId}/status`,
         {
-          method: 'PUT',
+          method: "PUT",
           headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
-            order_status: newStatus
-          })
-        }
+            order_status: newStatus,
+          }),
+        },
       );
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Unable to update order status.');
+        throw new Error(data.message || "Unable to update order status.");
       }
 
       setOrders((previousOrders) =>
         previousOrders.map((order) =>
-          order.id === orderId
-            ? { ...order, order_status: newStatus }
-            : order
-        )
+          order.id === orderId ? { ...order, order_status: newStatus } : order,
+        ),
       );
 
       setSelectedOrder((previousOrder) =>
         previousOrder?.id === orderId
           ? { ...previousOrder, order_status: newStatus }
-          : previousOrder
+          : previousOrder,
       );
 
       setMessage(`Order #${orderId} status updated to ${newStatus}.`);
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -106,7 +102,7 @@ function AdminOrders() {
   };
 
   const formatDate = (date) => {
-    return new Date(date).toLocaleString('en-IN');
+    return new Date(date).toLocaleString("en-IN");
   };
 
   if (loading) {
@@ -115,34 +111,21 @@ function AdminOrders() {
 
   return (
     <div className="admin-orders-page">
-
       <div className="admin-orders-header">
         <div>
           <h2>Manage Orders</h2>
           <p>View and manage customer orders</p>
         </div>
 
-        <div className="admin-orders-count">
-          Total Orders: {orders.length}
-        </div>
+        <div className="admin-orders-count">Total Orders: {orders.length}</div>
       </div>
 
-      {message && (
-        <div className="admin-orders-success">
-          {message}
-        </div>
-      )}
+      {message && <div className="admin-orders-success">{message}</div>}
 
-      {error && (
-        <div className="admin-orders-error">
-          {error}
-        </div>
-      )}
+      {error && <div className="admin-orders-error">{error}</div>}
 
       {orders.length === 0 && !error && (
-        <div className="admin-orders-empty">
-          No customer orders found.
-        </div>
+        <div className="admin-orders-empty">No customer orders found.</div>
       )}
 
       {orders.length > 0 && (
@@ -176,9 +159,7 @@ function AdminOrders() {
 
                   <td>{order.total_items}</td>
 
-                  <td>
-                    ₹{Number(order.total_amount).toFixed(2)}
-                  </td>
+                  <td>₹{Number(order.total_amount).toFixed(2)}</td>
 
                   <td>{order.payment_status}</td>
 
@@ -206,9 +187,7 @@ function AdminOrders() {
                       ))}
                     </select>
 
-                    {updatingOrder === order.id && (
-                      <small>Updating...</small>
-                    )}
+                    {updatingOrder === order.id && <small>Updating...</small>}
                   </td>
 
                   <td>
@@ -229,7 +208,6 @@ function AdminOrders() {
       {selectedOrder && (
         <div className="order-modal-overlay">
           <div className="order-modal">
-
             <div className="order-modal-header">
               <h3>Order #{selectedOrder.id}</h3>
 
@@ -243,14 +221,20 @@ function AdminOrders() {
 
             <h4>Customer Details</h4>
 
-            <p><strong>Name:</strong> {selectedOrder.customer_name}</p>
-            <p><strong>Email:</strong> {selectedOrder.customer_email}</p>
-            <p><strong>Phone:</strong> {selectedOrder.phone}</p>
+            <p>
+              <strong>Name:</strong> {selectedOrder.customer_name}
+            </p>
+            <p>
+              <strong>Email:</strong> {selectedOrder.customer_email}
+            </p>
+            <p>
+              <strong>Phone:</strong> {selectedOrder.phone}
+            </p>
 
             <p>
-              <strong>Address:</strong>{' '}
-              {selectedOrder.address}, {selectedOrder.city},{' '}
-              {selectedOrder.state} - {selectedOrder.pincode}
+              <strong>Address:</strong> {selectedOrder.address},{" "}
+              {selectedOrder.city}, {selectedOrder.state} -{" "}
+              {selectedOrder.pincode}
             </p>
 
             <h4>Purchased Products</h4>
@@ -260,7 +244,7 @@ function AdminOrders() {
                 {item.product_image && (
                   <img
                     src={
-                      item.product_image.startsWith('http')
+                      item.product_image.startsWith("http")
                         ? item.product_image
                         : `${API_URL}${item.product_image}`
                     }
@@ -279,34 +263,27 @@ function AdminOrders() {
 
             <div className="admin-order-total">
               <p>
-                <strong>Payment Method:</strong>{' '}
-                {selectedOrder.payment_method}
+                <strong>Payment Method:</strong> {selectedOrder.payment_method}
               </p>
 
               <p>
-                <strong>Payment Status:</strong>{' '}
-                {selectedOrder.payment_status}
+                <strong>Payment Status:</strong> {selectedOrder.payment_status}
               </p>
 
               <p>
-                <strong>Order Status:</strong>{' '}
-                {selectedOrder.order_status}
+                <strong>Order Status:</strong> {selectedOrder.order_status}
               </p>
 
-              <h3>
-                Total: ₹{Number(selectedOrder.total_amount).toFixed(2)}
-              </h3>
+              <h3>Total: ₹{Number(selectedOrder.total_amount).toFixed(2)}</h3>
 
               <p>
-                <strong>Order Date:</strong>{' '}
+                <strong>Order Date:</strong>{" "}
                 {formatDate(selectedOrder.created_at)}
               </p>
             </div>
-
           </div>
         </div>
       )}
-
     </div>
   );
 }

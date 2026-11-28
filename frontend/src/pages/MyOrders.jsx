@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -57,7 +56,7 @@ function MyOrders() {
 
       // Send order details to backend API
       const response = await axios.post(
-        "http://localhost:5000/api/orders",
+        "https://e-commerce-application-ee05.onrender.com/api/orders",
         {
           items: cartItems,
           deliveryDetails: {
@@ -76,7 +75,7 @@ function MyOrders() {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
-        }
+        },
       );
 
       if (response.data.success) {
@@ -107,7 +106,7 @@ function MyOrders() {
 
       setError(
         err.response?.data?.message ||
-          "Unable to place your order. Please try again."
+          "Unable to place your order. Please try again.",
       );
     } finally {
       setProcessing(false);
@@ -396,9 +395,7 @@ function MyOrders() {
               {processing ? "Processing Order..." : "Make Payment →"}
             </button>
 
-            <p className="checkout-secure-note">
-              🔒 Secure Demo Checkout
-            </p>
+            <p className="checkout-secure-note">🔒 Secure Demo Checkout</p>
           </aside>
         </form>
       </main>

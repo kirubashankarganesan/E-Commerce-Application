@@ -1,11 +1,10 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import { useAuth } from '../context/AuthContext';
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import { useAuth } from "../context/AuthContext";
 
 function Profile() {
   const { token, logout, user: authUser } = useAuth();
@@ -13,39 +12,38 @@ function Profile() {
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchProfile = async () => {
       if (!token) {
-        navigate('/login', { replace: true });
+        navigate("/login", { replace: true });
         return;
       }
 
       try {
         const response = await axios.get(
-          'http://localhost:5000/api/profile',
+          "https://e-commerce-application-ee05.onrender.com/api/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
 
         setUser({
           ...response.data.user,
-          role: response.data.user.role || authUser?.role || 'user',
+          role: response.data.user.role || authUser?.role || "user",
         });
       } catch (err) {
         if (err.response?.status === 401) {
           logout();
-          navigate('/login', { replace: true });
+          navigate("/login", { replace: true });
           return;
         }
 
         setError(
-          err.response?.data?.message ||
-          'Unable to load profile details.'
+          err.response?.data?.message || "Unable to load profile details.",
         );
       } finally {
         setLoading(false);
@@ -68,9 +66,9 @@ function Profile() {
   }
 
   const accountRole =
-    user?.role?.toLowerCase() === 'admin'
-      ? 'Administrator Account'
-      : 'Customer Account';
+    user?.role?.toLowerCase() === "admin"
+      ? "Administrator Account"
+      : "Customer Account";
 
   return (
     <>
@@ -117,9 +115,7 @@ function Profile() {
 
                 <div className="profile-detail-item">
                   <span>Account Role</span>
-                  <strong>
-                    {user.role?.toUpperCase()}
-                  </strong>
+                  <strong>{user.role?.toUpperCase()}</strong>
                 </div>
               </div>
 

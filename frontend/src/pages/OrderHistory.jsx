@@ -1,18 +1,17 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import axios from "axios";
 
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import axios from 'axios';
-
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import { useAuth } from '../context/AuthContext';
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import { useAuth } from "../context/AuthContext";
 
 function OrderHistory() {
   const { user, token } = useAuth();
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   // Fetch order history from MySQL through backend API
   useEffect(() => {
@@ -25,30 +24,29 @@ function OrderHistory() {
 
       try {
         setLoading(true);
-        setError('');
+        setError("");
 
         const response = await axios.get(
-          'http://localhost:5000/api/orders',
+          "https://e-commerce-application-ee05.onrender.com/api/orders",
           {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
 
         if (response.data.success) {
           setOrders(response.data.orders || []);
         } else {
           setOrders([]);
-          setError(response.data.message || 'Unable to load orders.');
+          setError(response.data.message || "Unable to load orders.");
         }
-
       } catch (err) {
-        console.error('Order history error:', err);
+        console.error("Order history error:", err);
 
         setError(
           err.response?.data?.message ||
-          'Unable to load order history. Please try again.'
+            "Unable to load order history. Please try again.",
         );
       } finally {
         setLoading(false);
@@ -63,7 +61,6 @@ function OrderHistory() {
       <Navbar />
 
       <main className="order-history-page section-container">
-
         <div className="order-history-header">
           <h1>My Orders</h1>
           <p>View your previous purchases and order details.</p>
@@ -100,52 +97,41 @@ function OrderHistory() {
         {/* Order History */}
         {!loading && !error && orders.length > 0 && (
           <div className="orders-list">
-
             {orders.map((order) => (
               <div className="order-card" key={order.id}>
-
                 {/* Order Header */}
                 <div className="order-card-header">
                   <div>
                     <h3>Order #{order.id}</h3>
 
                     <p>
-                      Placed on{' '}
-                      {new Date(order.created_at).toLocaleDateString('en-IN')}
+                      Placed on{" "}
+                      {new Date(order.created_at).toLocaleDateString("en-IN")}
                     </p>
                   </div>
 
-                  <span className="order-status">
-                    {order.order_status}
-                  </span>
+                  <span className="order-status">{order.order_status}</span>
                 </div>
 
                 {/* Purchased Products */}
                 <div className="order-products">
-
                   {order.items?.map((item) => (
                     <div className="order-product" key={item.id}>
-
                       <div className="order-product-info">
                         <h4>{item.product_name}</h4>
 
-                        <p>
-                          Quantity: {item.quantity}
-                        </p>
+                        <p>Quantity: {item.quantity}</p>
                       </div>
 
                       <strong>
-                        ₹{Number(item.subtotal).toLocaleString('en-IN')}
+                        ₹{Number(item.subtotal).toLocaleString("en-IN")}
                       </strong>
-
                     </div>
                   ))}
-
                 </div>
 
                 {/* Order Details */}
                 <div className="order-details">
-
                   <div>
                     <span>Payment Method</span>
                     <strong>{order.payment_method}</strong>
@@ -170,10 +156,10 @@ function OrderHistory() {
                     <span>Delivery Address</span>
 
                     <strong>
-                      {order.address}, {order.city}, {order.state} - {order.pincode}
+                      {order.address}, {order.city}, {order.state} -{" "}
+                      {order.pincode}
                     </strong>
                   </div>
-
                 </div>
 
                 {/* Total */}
@@ -181,7 +167,7 @@ function OrderHistory() {
                   <span>Total Amount</span>
 
                   <strong>
-                    ₹{Number(order.total_amount).toLocaleString('en-IN')}
+                    ₹{Number(order.total_amount).toLocaleString("en-IN")}
                   </strong>
                 </div>
 
@@ -190,19 +176,14 @@ function OrderHistory() {
                   <div className="order-details">
                     <div>
                       <span>Transaction Reference</span>
-                      <strong>
-                        {order.payments[0].transaction_reference}
-                      </strong>
+                      <strong>{order.payments[0].transaction_reference}</strong>
                     </div>
                   </div>
                 )}
-
               </div>
             ))}
-
           </div>
         )}
-
       </main>
 
       <Footer />

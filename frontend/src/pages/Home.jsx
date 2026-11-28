@@ -1,44 +1,43 @@
+import { useEffect, useState } from "react";
+import Navbar from "../components/Navbar";
+import ProductCard from "../components/ProductCard";
+import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 
-import { useEffect, useState } from 'react';
-import Navbar from '../components/Navbar';
-import ProductCard from '../components/ProductCard';
-import Footer from '../components/Footer';
-import { Link } from 'react-router-dom';
+import watchBanner from "../assets/watch-banner.png";
+import fashionBanner from "../assets/fashion-banner.png";
+import mobileBanner from "../assets/mobile-banner.png";
 
-import watchBanner from '../assets/watch-banner.png';
-import fashionBanner from '../assets/fashion-banner.png';
-import mobileBanner from '../assets/mobile-banner.png';
+import fashionImage from "../assets/fashion.jpg";
+import electronicsImage from "../assets/electronics.jpg";
+import accessoriesImage from "../assets/accessories.jpg";
+import homeImage from "../assets/home-living.jpg";
 
-import fashionImage from '../assets/fashion.jpg';
-import electronicsImage from '../assets/electronics.jpg';
-import accessoriesImage from '../assets/accessories.jpg';
-import homeImage from '../assets/home-living.jpg';
-
-const API_URL = 'http://localhost:5000';
+const API_URL = "https://e-commerce-application-ee05.onrender.com";
 
 const categories = [
   {
     id: 1,
-    name: 'Fashion',
-    description: 'Explore latest styles',
+    name: "Fashion",
+    description: "Explore latest styles",
     image: fashionImage,
   },
   {
     id: 2,
-    name: 'Electronics',
-    description: 'Technology products',
+    name: "Electronics",
+    description: "Technology products",
     image: electronicsImage,
   },
   {
     id: 3,
-    name: 'Accessories',
-    description: 'Complete your look',
+    name: "Accessories",
+    description: "Complete your look",
     image: accessoriesImage,
   },
   {
     id: 4,
-    name: 'Home & Living',
-    description: 'Make home beautiful',
+    name: "Home & Living",
+    description: "Make home beautiful",
     image: homeImage,
   },
 ];
@@ -46,39 +45,39 @@ const categories = [
 const slides = [
   {
     id: 1,
-    label: 'TIMELESS COLLECTION',
-    title: 'Make Every Second',
-    highlight: 'Stylish.',
+    label: "TIMELESS COLLECTION",
+    title: "Make Every Second",
+    highlight: "Stylish.",
     description:
-      'Discover elegant watches that bring together timeless design and everyday comfort.',
-    buttonText: 'Shop Watches',
+      "Discover elegant watches that bring together timeless design and everyday comfort.",
+    buttonText: "Shop Watches",
     image: watchBanner,
-    alt: 'Classic wrist watch',
-    link: '#categories',
+    alt: "Classic wrist watch",
+    link: "#categories",
   },
   {
     id: 2,
-    label: 'NEW FASHION ARRIVALS',
-    title: 'Discover Your',
-    highlight: 'Style.',
+    label: "NEW FASHION ARRIVALS",
+    title: "Discover Your",
+    highlight: "Style.",
     description:
-      'Refresh your wardrobe with styles made for every moment and every occasion.',
-    buttonText: 'Explore Fashion',
+      "Refresh your wardrobe with styles made for every moment and every occasion.",
+    buttonText: "Explore Fashion",
     image: fashionBanner,
-    alt: 'Fashion clothing collection',
-    link: '#categories',
+    alt: "Fashion clothing collection",
+    link: "#categories",
   },
   {
     id: 3,
-    label: 'SMARTER EVERYDAY',
-    title: 'Upgrade Your',
-    highlight: 'Technology.',
+    label: "SMARTER EVERYDAY",
+    title: "Upgrade Your",
+    highlight: "Technology.",
     description:
-      'Explore the latest mobile phones and make every connection more powerful.',
-    buttonText: 'Shop Mobiles',
+      "Explore the latest mobile phones and make every connection more powerful.",
+    buttonText: "Shop Mobiles",
     image: mobileBanner,
-    alt: 'Modern smartphone',
-    link: '#categories',
+    alt: "Modern smartphone",
+    link: "#categories",
   },
 ];
 
@@ -88,29 +87,26 @@ function Home() {
   // Featured products from database
   const [products, setProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(true);
-  const [productError, setProductError] = useState('');
+  const [productError, setProductError] = useState("");
 
   // Fetch products from backend
   useEffect(() => {
     const fetchFeaturedProducts = async () => {
       try {
         setLoadingProducts(true);
-        setProductError('');
+        setProductError("");
 
         const response = await fetch(`${API_URL}/api/products`);
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-          throw new Error(
-            data.message || 'Unable to fetch featured products.'
-          );
+          throw new Error(data.message || "Unable to fetch featured products.");
         }
 
         // Show the latest four products
         setProducts((data.products || []).slice(0, 4));
-
       } catch (error) {
-        console.error('Featured products error:', error);
+        console.error("Featured products error:", error);
         setProductError(error.message);
       } finally {
         setLoadingProducts(false);
@@ -126,7 +122,7 @@ function Home() {
 
   const showPreviousSlide = () => {
     setActiveSlide((current) =>
-      current === 0 ? slides.length - 1 : current - 1
+      current === 0 ? slides.length - 1 : current - 1,
     );
   };
 
@@ -151,7 +147,7 @@ function Home() {
         >
           {slides.map((slide, index) => (
             <div
-              className={`hero-slide ${activeSlide === index ? 'active' : ''}`}
+              className={`hero-slide ${activeSlide === index ? "active" : ""}`}
               key={slide.id}
               aria-hidden={activeSlide !== index}
             >
@@ -204,10 +200,10 @@ function Home() {
               <button
                 type="button"
                 key={slide.id}
-                className={`carousel-dot ${activeSlide === index ? 'active' : ''}`}
+                className={`carousel-dot ${activeSlide === index ? "active" : ""}`}
                 onClick={() => setActiveSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}
-                aria-current={activeSlide === index ? 'true' : undefined}
+                aria-current={activeSlide === index ? "true" : undefined}
               />
             ))}
           </div>
@@ -263,16 +259,14 @@ function Home() {
                     ...product,
                     category: product.category_name,
                     oldPrice: product.old_price,
-                    image: product.image?.startsWith('http')
+                    image: product.image?.startsWith("http")
                       ? product.image
-                      : `${API_URL}${product.image || ''}`
+                      : `${API_URL}${product.image || ""}`,
                   }}
                 />
               ))
             ) : (
-              <p className="no-products">
-                No featured products available.
-              </p>
+              <p className="no-products">No featured products available.</p>
             )}
           </div>
 

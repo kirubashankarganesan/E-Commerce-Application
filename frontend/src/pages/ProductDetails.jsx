@@ -1,11 +1,5 @@
-
 import { useEffect, useRef, useState } from "react";
-import {
-  useParams,
-  Link,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -36,7 +30,7 @@ function ProductDetails() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/products"
+          "https://e-commerce-application-ee05.onrender.com/api/products",
         );
 
         if (!response.ok) {
@@ -46,7 +40,7 @@ function ProductDetails() {
         const data = await response.json();
 
         const selectedProduct = (data.products || []).find(
-          (item) => Number(item.id) === Number(id)
+          (item) => Number(item.id) === Number(id),
         );
 
         if (!selectedProduct) {
@@ -63,7 +57,7 @@ function ProductDetails() {
           quantity: Number(selectedProduct.quantity || 0),
           image: selectedProduct.image?.startsWith("http")
             ? selectedProduct.image
-            : `http://localhost:5000${selectedProduct.image || ""}`,
+            : `https://e-commerce-application-ee05.onrender.com${selectedProduct.image || ""}`,
         });
       } catch (err) {
         setError("Unable to load product details. Please try again.");
@@ -101,14 +95,7 @@ function ProductDetails() {
         });
       }
     }
-  }, [
-    isAuthenticated,
-    location.state,
-    product,
-    id,
-    addToCart,
-    navigate,
-  ]);
+  }, [isAuthenticated, location.state, product, id, addToCart, navigate]);
 
   const handleAddToCart = () => {
     if (!isAuthenticated) {
@@ -131,7 +118,7 @@ function ProductDetails() {
     }
 
     const existingItem = cartItems.find(
-      (item) => Number(item.id) === Number(product.id)
+      (item) => Number(item.id) === Number(product.id),
     );
 
     const added = addToCart(product);
@@ -187,9 +174,7 @@ function ProductDetails() {
           </div>
 
           <div className="product-details-info">
-            <span className="product-category">
-              {product.category}
-            </span>
+            <span className="product-category">{product.category}</span>
 
             <h1>{product.name}</h1>
 
@@ -198,24 +183,17 @@ function ProductDetails() {
             </div>
 
             <div className="product-details-price">
-              <strong>
-                ₹{product.price.toLocaleString("en-IN")}
-              </strong>
+              <strong>₹{product.price.toLocaleString("en-IN")}</strong>
 
               {product.oldPrice > 0 && (
-                <del>
-                  ₹{product.oldPrice.toLocaleString("en-IN")}
-                </del>
+                <del>₹{product.oldPrice.toLocaleString("en-IN")}</del>
               )}
             </div>
 
-            <p className="product-description">
-              {product.description}
-            </p>
+            <p className="product-description">{product.description}</p>
 
             <p>
-              <strong>Available Stock:</strong>{" "}
-              {product.quantity}
+              <strong>Available Stock:</strong> {product.quantity}
             </p>
 
             <button
@@ -224,9 +202,7 @@ function ProductDetails() {
               onClick={handleAddToCart}
               disabled={product.quantity <= 0}
             >
-              {product.quantity > 0
-                ? "Add to Cart +"
-                : "Out of Stock"}
+              {product.quantity > 0 ? "Add to Cart +" : "Out of Stock"}
             </button>
           </div>
         </div>

@@ -1,8 +1,7 @@
-
-import { useEffect, useState } from 'react';
-import axios from 'axios';
-import { useAuth } from '../context/AuthContext';
-import './AddProduct.css';
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { useAuth } from "../context/AuthContext";
+import "./AddProduct.css";
 
 function AddProduct() {
   const { token } = useAuth();
@@ -11,32 +10,32 @@ function AddProduct() {
   const [categoriesLoading, setCategoriesLoading] = useState(true);
 
   const [formData, setFormData] = useState({
-    name: '',
-    category_id: '',
-    description: '',
-    price: '',
-    old_price: '',
-    quantity: '',
-    rating: '0'
+    name: "",
+    category_id: "",
+    description: "",
+    price: "",
+    old_price: "",
+    quantity: "",
+    rating: "0",
   });
 
   const [image, setImage] = useState(null);
-  const [preview, setPreview] = useState('');
+  const [preview, setPreview] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
   // Fetch categories from MySQL
   useEffect(() => {
     const fetchCategories = async () => {
       try {
         const response = await axios.get(
-          'http://localhost:5000/api/categories'
+          "https://e-commerce-application-ee05.onrender.com/api/categories",
         );
 
         setCategories(response.data.categories || []);
       } catch (err) {
-        setError('Unable to load product categories.');
+        setError("Unable to load product categories.");
       } finally {
         setCategoriesLoading(false);
       }
@@ -49,7 +48,7 @@ function AddProduct() {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -59,19 +58,19 @@ function AddProduct() {
 
     if (!file) return;
 
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setError('Only JPG, PNG and WEBP images are allowed.');
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Only JPG, PNG and WEBP images are allowed.");
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setError('Image size must be below 5 MB.');
+      setError("Image size must be below 5 MB.");
       return;
     }
 
     setImage(file);
     setPreview(URL.createObjectURL(file));
-    setError('');
+    setError("");
   };
 
   // Submit product
@@ -79,8 +78,8 @@ function AddProduct() {
     e.preventDefault();
 
     setLoading(true);
-    setError('');
-    setMessage('');
+    setError("");
+    setMessage("");
 
     try {
       const data = new FormData();
@@ -90,41 +89,37 @@ function AddProduct() {
       });
 
       if (image) {
-        data.append('image', image);
+        data.append("image", image);
       }
 
       const response = await axios.post(
-        'http://localhost:5000/api/admin/products',
+        "https://e-commerce-application-ee05.onrender.com/api/admin/products",
         data,
         {
           headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
+            Authorization: `Bearer ${token}`,
+          },
+        },
       );
 
-      setMessage(response.data.message || 'Product added successfully!');
+      setMessage(response.data.message || "Product added successfully!");
 
       setFormData({
-        name: '',
-        category_id: '',
-        description: '',
-        price: '',
-        old_price: '',
-        quantity: '',
-        rating: '0'
+        name: "",
+        category_id: "",
+        description: "",
+        price: "",
+        old_price: "",
+        quantity: "",
+        rating: "0",
       });
 
       setImage(null);
-      setPreview('');
+      setPreview("");
 
       e.target.reset();
-
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        'Unable to add product.'
-      );
+      setError(err.response?.data?.message || "Unable to add product.");
     } finally {
       setLoading(false);
     }
@@ -132,27 +127,17 @@ function AddProduct() {
 
   return (
     <div className="add-product-page">
-
       <div className="add-product-header">
         <h2>Add New Product</h2>
         <p>Add products to Shopping Mart</p>
       </div>
 
-      <form
-        className="add-product-form"
-        onSubmit={handleSubmit}
-      >
+      <form className="add-product-form" onSubmit={handleSubmit}>
+        {message && <div className="product-success">{message}</div>}
 
-        {message && (
-          <div className="product-success">{message}</div>
-        )}
-
-        {error && (
-          <div className="product-error">{error}</div>
-        )}
+        {error && <div className="product-error">{error}</div>}
 
         <div className="add-product-grid">
-
           <div className="form-group">
             <label>Product Name *</label>
             <input
@@ -177,15 +162,12 @@ function AddProduct() {
             >
               <option value="">
                 {categoriesLoading
-                  ? 'Loading categories...'
-                  : 'Select Category'}
+                  ? "Loading categories..."
+                  : "Select Category"}
               </option>
 
               {categories.map((category) => (
-                <option
-                  key={category.id}
-                  value={category.id}
-                >
+                <option key={category.id} value={category.id}>
                   {category.name}
                 </option>
               ))}
@@ -281,7 +263,6 @@ function AddProduct() {
               step="0.1"
             />
           </div>
-
         </div>
 
         <button
@@ -289,9 +270,8 @@ function AddProduct() {
           className="add-product-btn"
           disabled={loading || categoriesLoading}
         >
-          {loading ? 'Adding Product...' : 'Add Product'}
+          {loading ? "Adding Product..." : "Add Product"}
         </button>
-
       </form>
     </div>
   );

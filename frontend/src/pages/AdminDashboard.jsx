@@ -1,7 +1,6 @@
-
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import {
   FaUsers,
   FaBox,
@@ -10,11 +9,11 @@ import {
   FaPlus,
   FaList,
   FaClipboardList,
-  FaSyncAlt
-} from 'react-icons/fa';
-import './AdminDashboard.css';
+  FaSyncAlt,
+} from "react-icons/fa";
+import "./AdminDashboard.css";
 
-const API_URL = 'http://localhost:5000';
+const API_URL = "https://e-commerce-application-ee05.onrender.com";
 
 function AdminDashboard() {
   const { token, user } = useAuth();
@@ -23,34 +22,30 @@ function AdminDashboard() {
     totalUsers: 0,
     totalProducts: 0,
     totalOrders: 0,
-    totalRevenue: 0
+    totalRevenue: 0,
   });
 
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const fetchDashboardStats = async () => {
     try {
       setLoading(true);
-      setError('');
+      setError("");
 
-      const response = await fetch(
-        `${API_URL}/api/admin/dashboard`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
+      const response = await fetch(`${API_URL}/api/admin/dashboard`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Unable to load dashboard.');
+        throw new Error(data.message || "Unable to load dashboard.");
       }
 
       setStats(data.stats);
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -63,48 +58,47 @@ function AdminDashboard() {
       fetchDashboardStats();
     } else {
       setLoading(false);
-      setError('Authentication token not found.');
+      setError("Authentication token not found.");
     }
   }, [token]);
 
   const statCards = [
     {
-      title: 'Total Users',
+      title: "Total Users",
       value: stats.totalUsers,
       icon: <FaUsers />,
-      color: 'blue'
+      color: "blue",
     },
     {
-      title: 'Total Products',
+      title: "Total Products",
       value: stats.totalProducts,
       icon: <FaBox />,
-      color: 'green'
+      color: "green",
     },
     {
-      title: 'Total Orders',
+      title: "Total Orders",
       value: stats.totalOrders,
       icon: <FaShoppingCart />,
-      color: 'orange'
+      color: "orange",
     },
     {
-      title: 'Total Revenue',
-      value: `₹${Number(stats.totalRevenue).toLocaleString('en-IN', {
+      title: "Total Revenue",
+      value: `₹${Number(stats.totalRevenue).toLocaleString("en-IN", {
         minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        maximumFractionDigits: 2,
       })}`,
       icon: <FaRupeeSign />,
-      color: 'purple'
-    }
+      color: "purple",
+    },
   ];
 
   return (
     <div className="admin-dashboard">
-
       {/* Dashboard Header */}
       <div className="dashboard-header">
         <div>
           <h1>Dashboard Overview</h1>
-          <p>Welcome back, {user?.name || 'Administrator'}!</p>
+          <p>Welcome back, {user?.name || "Administrator"}!</p>
         </div>
 
         <button
@@ -113,16 +107,12 @@ function AdminDashboard() {
           disabled={loading}
         >
           <FaSyncAlt />
-          {loading ? 'Loading...' : 'Refresh'}
+          {loading ? "Loading..." : "Refresh"}
         </button>
       </div>
 
       {/* Error Message */}
-      {error && (
-        <div className="dashboard-error">
-          {error}
-        </div>
-      )}
+      {error && <div className="dashboard-error">{error}</div>}
 
       {/* Statistics */}
       <div className="dashboard-stats-grid">
@@ -134,9 +124,7 @@ function AdminDashboard() {
 
             <div className="dashboard-stat-info">
               <p>{card.title}</p>
-              <h2>
-                {loading ? '...' : card.value}
-              </h2>
+              <h2>{loading ? "..." : card.value}</h2>
             </div>
           </div>
         ))}
@@ -147,11 +135,7 @@ function AdminDashboard() {
         <h2>Quick Actions</h2>
 
         <div className="dashboard-actions-grid">
-
-          <Link
-            to="/admin/add-product"
-            className="dashboard-action-card"
-          >
+          <Link to="/admin/add-product" className="dashboard-action-card">
             <FaPlus />
             <div>
               <h3>Add Product</h3>
@@ -159,10 +143,7 @@ function AdminDashboard() {
             </div>
           </Link>
 
-          <Link
-            to="/admin/manage-products"
-            className="dashboard-action-card"
-          >
+          <Link to="/admin/manage-products" className="dashboard-action-card">
             <FaList />
             <div>
               <h3>Manage Products</h3>
@@ -170,31 +151,22 @@ function AdminDashboard() {
             </div>
           </Link>
 
-          <Link
-            to="/admin/orders"
-            className="dashboard-action-card"
-          >
+          <Link to="/admin/orders" className="dashboard-action-card">
             <FaClipboardList />
             <div>
               <h3>Manage Orders</h3>
               <p>View and update customer orders</p>
             </div>
           </Link>
-
         </div>
       </div>
 
       {/* Store Information */}
       <div className="dashboard-store-info">
         <h2>Store Information</h2>
-        <p>
-          Shopping Mart – Admin Control Panel
-        </p>
-        <p>
-          Manage your products, customers and orders from one place.
-        </p>
+        <p>Shopping Mart – Admin Control Panel</p>
+        <p>Manage your products, customers and orders from one place.</p>
       </div>
-
     </div>
   );
 }

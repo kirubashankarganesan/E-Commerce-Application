@@ -1,19 +1,18 @@
-
-import { useEffect, useState } from 'react';
-import axios from 'axios';
-import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import './ManageProducts.css';
-const API_URL = 'http://localhost:5000';
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import "./ManageProducts.css";
+const API_URL = "https://e-commerce-application-ee05.onrender.com";
 
 function ManageProducts() {
   const { token } = useAuth();
 
   const [products, setProducts] = useState([]);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
   const [editingProduct, setEditingProduct] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -22,24 +21,17 @@ function ManageProducts() {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      setError('');
+      setError("");
 
-      const response = await axios.get(
-        `${API_URL}/api/admin/products`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
+      const response = await axios.get(`${API_URL}/api/admin/products`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setProducts(response.data.products || []);
-
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        'Unable to fetch products.'
-      );
+      setError(err.response?.data?.message || "Unable to fetch products.");
     } finally {
       setLoading(false);
     }
@@ -52,41 +44,35 @@ function ManageProducts() {
   }, [token]);
 
   // Search products
-  const filteredProducts = products.filter((product) =>
-    product.name?.toLowerCase().includes(search.toLowerCase()) ||
-    product.category_name?.toLowerCase().includes(search.toLowerCase())
+  const filteredProducts = products.filter(
+    (product) =>
+      product.name?.toLowerCase().includes(search.toLowerCase()) ||
+      product.category_name?.toLowerCase().includes(search.toLowerCase()),
   );
 
   // Delete product
   const handleDelete = async (productId) => {
     const confirmDelete = window.confirm(
-      'Are you sure you want to delete this product?'
+      "Are you sure you want to delete this product?",
     );
 
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(
-        `${API_URL}/api/admin/products/${productId}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
+      await axios.delete(`${API_URL}/api/admin/products/${productId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setProducts((current) =>
-        current.filter((product) => product.id !== productId)
+        current.filter((product) => product.id !== productId),
       );
 
-      setMessage('Product deleted successfully!');
-      setError('');
-
+      setMessage("Product deleted successfully!");
+      setError("");
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        'Unable to delete product.'
-      );
+      setError(err.response?.data?.message || "Unable to delete product.");
     }
   };
 
@@ -95,24 +81,24 @@ function ManageProducts() {
     setEditingProduct({
       id: product.id,
       category_id: product.category_id,
-      name: product.name || '',
-      description: product.description || '',
-      price: product.price ?? '',
-      old_price: product.old_price ?? '',
+      name: product.name || "",
+      description: product.description || "",
+      price: product.price ?? "",
+      old_price: product.old_price ?? "",
       quantity: product.quantity ?? 0,
       rating: product.rating ?? 0,
-      image: product.image || ''
+      image: product.image || "",
     });
 
-    setMessage('');
-    setError('');
+    setMessage("");
+    setError("");
   };
 
   // Update form values
   const handleEditChange = (e) => {
     setEditingProduct({
       ...editingProduct,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -122,8 +108,8 @@ function ManageProducts() {
 
     try {
       setSaving(true);
-      setError('');
-      setMessage('');
+      setError("");
+      setMessage("");
 
       const response = await axios.put(
         `${API_URL}/api/admin/products/${editingProduct.id}`,
@@ -135,48 +121,38 @@ function ManageProducts() {
           price: editingProduct.price,
           old_price: editingProduct.old_price,
           quantity: editingProduct.quantity,
-          rating: editingProduct.rating
+          rating: editingProduct.rating,
         },
         {
           headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
+            Authorization: `Bearer ${token}`,
+          },
+        },
       );
 
-      setMessage(
-        response.data.message || 'Product updated successfully!'
-      );
+      setMessage(response.data.message || "Product updated successfully!");
 
       setEditingProduct(null);
       await fetchProducts();
-
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        'Unable to update product.'
-      );
+      setError(err.response?.data?.message || "Unable to update product.");
     } finally {
       setSaving(false);
     }
   };
 
   const formatPrice = (price) =>
-    `₹${Number(price || 0).toLocaleString('en-IN')}`;
+    `₹${Number(price || 0).toLocaleString("en-IN")}`;
 
   return (
     <div className="manage-products-page">
-
       <div className="manage-products-header">
         <div>
           <h2>Manage Products</h2>
           <p>View and manage your store products.</p>
         </div>
 
-        <Link
-          to="/admin/add-product"
-          className="manage-add-btn"
-        >
+        <Link to="/admin/add-product" className="manage-add-btn">
           + Add Product
         </Link>
       </div>
@@ -193,13 +169,9 @@ function ManageProducts() {
         />
       </div>
 
-      {message && (
-        <div className="manage-success">{message}</div>
-      )}
+      {message && <div className="manage-success">{message}</div>}
 
-      {error && (
-        <div className="manage-error">{error}</div>
-      )}
+      {error && <div className="manage-error">{error}</div>}
 
       {loading ? (
         <p>Loading products...</p>
@@ -209,10 +181,8 @@ function ManageProducts() {
           <p>Add a product or try another search.</p>
         </div>
       ) : (
-
         <div className="manage-table-wrapper">
           <table className="manage-products-table">
-
             <thead>
               <tr>
                 <th>Image</th>
@@ -228,14 +198,12 @@ function ManageProducts() {
 
             <tbody>
               {filteredProducts.map((product) => (
-
                 <tr key={product.id}>
-
                   <td>
                     {product.image ? (
                       <img
                         src={
-                          product.image.startsWith('http')
+                          product.image.startsWith("http")
                             ? product.image
                             : `${API_URL}${product.image}`
                         }
@@ -249,22 +217,22 @@ function ManageProducts() {
 
                   <td>{product.name}</td>
 
-                  <td>{product.category_name || 'N/A'}</td>
+                  <td>{product.category_name || "N/A"}</td>
 
                   <td>{formatPrice(product.price)}</td>
 
                   <td>
-                    {product.old_price
-                      ? formatPrice(product.old_price)
-                      : '-'}
+                    {product.old_price ? formatPrice(product.old_price) : "-"}
                   </td>
 
                   <td>
-                    <span className={
-                      Number(product.quantity) > 0
-                        ? 'stock-available'
-                        : 'stock-out'
-                    }>
+                    <span
+                      className={
+                        Number(product.quantity) > 0
+                          ? "stock-available"
+                          : "stock-out"
+                      }
+                    >
                       {product.quantity}
                     </span>
                   </td>
@@ -273,7 +241,6 @@ function ManageProducts() {
 
                   <td>
                     <div className="manage-actions">
-
                       <button
                         type="button"
                         className="manage-edit-btn"
@@ -289,28 +256,19 @@ function ManageProducts() {
                       >
                         Delete
                       </button>
-
                     </div>
                   </td>
-
                 </tr>
               ))}
             </tbody>
-
           </table>
         </div>
       )}
 
       {/* Edit Product Form */}
       {editingProduct && (
-
         <div className="edit-product-overlay">
-
-          <form
-            className="edit-product-form"
-            onSubmit={handleUpdate}
-          >
-
+          <form className="edit-product-form" onSubmit={handleUpdate}>
             <h2>Edit Product</h2>
 
             <label>Product Name</label>
@@ -375,13 +333,12 @@ function ManageProducts() {
             />
 
             <div className="edit-product-actions">
-
               <button
                 type="submit"
                 disabled={saving}
                 className="manage-edit-btn"
               >
-                {saving ? 'Saving...' : 'Save Changes'}
+                {saving ? "Saving..." : "Save Changes"}
               </button>
 
               <button
@@ -391,14 +348,10 @@ function ManageProducts() {
               >
                 Cancel
               </button>
-
             </div>
-
           </form>
-
         </div>
       )}
-
     </div>
   );
 }
