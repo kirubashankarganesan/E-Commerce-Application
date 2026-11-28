@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -75,7 +76,7 @@ function MyOrders() {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
-        },
+        }
       );
 
       if (response.data.success) {
@@ -106,7 +107,7 @@ function MyOrders() {
 
       setError(
         err.response?.data?.message ||
-          "Unable to place your order. Please try again.",
+          "Unable to place your order. Please try again."
       );
     } finally {
       setProcessing(false);
@@ -162,9 +163,16 @@ function MyOrders() {
                 Enter your details to receive your order.
               </p>
 
+              <p className="required-note">
+                <span className="required-mark">*</span> Required fields are
+                mandatory.
+              </p>
+
               <div className="checkout-form-grid">
                 <div className="checkout-field">
-                  <label htmlFor="name">Full Name</label>
+                  <label htmlFor="name">
+                    Full Name <span className="required-mark">*</span>
+                  </label>
 
                   <input
                     type="text"
@@ -178,7 +186,9 @@ function MyOrders() {
                 </div>
 
                 <div className="checkout-field">
-                  <label htmlFor="email">Email Address</label>
+                  <label htmlFor="email">
+                    Email Address <span className="required-mark">*</span>
+                  </label>
 
                   <input
                     type="email"
@@ -192,7 +202,9 @@ function MyOrders() {
                 </div>
 
                 <div className="checkout-field">
-                  <label htmlFor="phone">Mobile Number</label>
+                  <label htmlFor="phone">
+                    Mobile Number <span className="required-mark">*</span>
+                  </label>
 
                   <input
                     type="tel"
@@ -208,7 +220,9 @@ function MyOrders() {
                 </div>
 
                 <div className="checkout-field full-width">
-                  <label htmlFor="address">Full Address</label>
+                  <label htmlFor="address">
+                    Full Address <span className="required-mark">*</span>
+                  </label>
 
                   <textarea
                     id="address"
@@ -222,7 +236,9 @@ function MyOrders() {
                 </div>
 
                 <div className="checkout-field">
-                  <label htmlFor="city">City</label>
+                  <label htmlFor="city">
+                    City <span className="required-mark">*</span>
+                  </label>
 
                   <input
                     type="text"
@@ -236,7 +252,9 @@ function MyOrders() {
                 </div>
 
                 <div className="checkout-field">
-                  <label htmlFor="state">State</label>
+                  <label htmlFor="state">
+                    State <span className="required-mark">*</span>
+                  </label>
 
                   <input
                     type="text"
@@ -250,7 +268,9 @@ function MyOrders() {
                 </div>
 
                 <div className="checkout-field">
-                  <label htmlFor="pincode">PIN Code</label>
+                  <label htmlFor="pincode">
+                    PIN Code <span className="required-mark">*</span>
+                  </label>
 
                   <input
                     type="text"
@@ -269,10 +289,18 @@ function MyOrders() {
 
             {/* Payment Method */}
             <section className="checkout-card">
-              <h2>2. Select Payment Method</h2>
+              <h2>
+                2. Select Payment Method{" "}
+                <span className="required-mark">*</span>
+              </h2>
 
               <p className="checkout-description">
                 Choose your preferred payment option.
+              </p>
+
+              <p className="required-note">
+                <span className="required-mark">*</span> Please select one
+                payment method.
               </p>
 
               <div className="payment-options">
@@ -314,6 +342,7 @@ function MyOrders() {
                       value={method.value}
                       checked={paymentMethod === method.value}
                       onChange={(e) => setPaymentMethod(e.target.value)}
+                      required
                     />
 
                     <span className="payment-icon">{method.icon}</span>
@@ -395,7 +424,9 @@ function MyOrders() {
               {processing ? "Processing Order..." : "Make Payment →"}
             </button>
 
-            <p className="checkout-secure-note">🔒 Secure Demo Checkout</p>
+            <p className="checkout-secure-note">
+              🔒 Secure Demo Checkout
+            </p>
           </aside>
         </form>
       </main>

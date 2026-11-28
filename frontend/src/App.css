@@ -3017,3 +3017,20 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+.required-mark {
+  color: #e53935;
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+.required-note {
+  color: #777;
+  font-size: 13px;
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.required-note .required-mark {
+  font-size: 16px;
+}
