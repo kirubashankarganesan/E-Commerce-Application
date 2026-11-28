@@ -33,7 +33,7 @@ function Navbar() {
     };
 
     // Wait until the Home page has rendered.
-    const timeoutId = setTimeout(scrollToSection, 100);
+    const timeoutId = setTimeout(scrollToSection, 500);
 
     return () => clearTimeout(timeoutId);
   }, [location.pathname, location.hash]);

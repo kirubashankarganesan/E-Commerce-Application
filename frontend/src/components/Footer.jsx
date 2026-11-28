@@ -8,7 +8,7 @@ function Footer() {
 
         <div className="footer-brand">
           <h2>
-            Smart <span>Shopping Mart</span>
+            Shopping <span>Mart</span>
           </h2>
 
           <p>
@@ -33,7 +33,7 @@ function Footer() {
 
         <div className="footer-column">
           <h3>Contact Information</h3>
-          <p>support@shoppingmart</p>
+          <p>support@shoppingmart.in</p>
           <p>+91 9600362841</p>
           <p>Coimbatore, Tamil Nadu</p>
         </div>
